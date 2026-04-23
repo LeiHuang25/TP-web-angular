@@ -1,0 +1,26 @@
+<app-homepage></app-homepage>
+<nav style="margin-bottom: 20px;">
+  <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+    <button routerLink="/products">Products</button>
+    <button routerLink="/cart">Cart</button>
+  </div>
+
+  <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background-color: #f7f7f7; padding: 10px; border-radius: 6px;">
+    <select [value]="filterService.categoryTerm()" (change)="filterService.categoryTerm.set($any($event.target).value)">
+      <option value="">* (Catégorie / Rayon)</option>
+      @for (cat of filterService.uniqueCategories(); track cat) {
+        <option [value]="cat">{{ cat }}</option>
+      }
+    </select>
+
+    <select [value]="filterService.brandTerm()" (change)="filterService.brandTerm.set($any($event.target).value)">
+      <option value="">* (Toutes les marques)</option>
+      @for (brand of filterService.uniqueBrands(); track brand) {
+        <option [value]="brand">{{ brand }}</option>
+      }
+    </select>
+
+    <input type="number" [value]="filterService.maxPrice() === null ? '' : filterService.maxPrice()" (input)="filterService.maxPrice.set($any($event.target).value ? +$any($event.target).value : null)" placeholder="Prix maximum" />
+  </div>
+</nav>
+<router-outlet />

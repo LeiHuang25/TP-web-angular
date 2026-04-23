@@ -1,0 +1,10 @@
+<h1>Votre panier</h1>
+<ul>
+  @for (item of filteredItems(); track item.product?.nom) {
+    <li>
+      {{ item.product?.nom }} - Quantité : {{ item.quantity }}
+      <button (click)="removeFromCart(item)">-</button>
+      <button (click)="addToCart(item)">+</button>
+    </li>
+  }
+</ul>
