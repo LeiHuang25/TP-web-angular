@@ -1,0 +1,13 @@
+<h1>Liste des produits</h1>
+
+
+
+<ul>
+  @for (p of filteredProducts(); track p.name) {
+    <li>
+      {{ p.nom }} {{ p.marque ? '(' + p.marque + ')' : '' }} - {{ p.prix !== undefined ? p.prix + '€' : '' }}
+      <button (click)="addToCart(p)">Ajouter au panier</button>
+    </li>
+  }
+</ul>
+
